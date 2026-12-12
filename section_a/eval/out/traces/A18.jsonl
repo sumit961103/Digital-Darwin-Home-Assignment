@@ -1,0 +1,7 @@
+{"step": 1, "agent": "orchestrator", "event": "plan", "tool": null, "args": {"intent": "invoice", "references": ["INV-020"]}, "status": "proceed", "latency_ms": 1803.96}
+{"step": 2, "agent": "orchestrator", "event": "delegate", "tool": null, "args": {"from": "orchestrator", "to": "extractor_agent", "goal": "Locate and extract invoice evidence", "inputs": {"request": "Reconcile invoice INV-020.", "invoice_reference": "INV-020"}}, "status": "ok", "latency_ms": 0}
+{"step": 3, "agent": "extractor_agent", "event": "plan", "tool": null, "args": {"1": "invoice_get_text"}, "status": "ok", "latency_ms": 1010.75}
+{"step": 4, "agent": "extractor_agent", "event": "tool_call", "tool": "invoice_get_text", "args": {"invoice_id": "INV-020"}, "status": "ok", "latency_ms": 0}
+{"step": 5, "agent": "extractor_agent", "event": "tool_result", "tool": "invoice_get_text", "args": {"invoice_id": "INV-020"}, "status": "ok", "latency_ms": 5.28}
+{"step": 6, "agent": "extractor_agent", "event": "error", "tool": null, "args": {"reason": "The invoice text is missing."}, "status": "abstained", "latency_ms": 0}
+{"step": 7, "agent": "orchestrator", "event": "final", "tool": null, "args": {"llm_calls": 2}, "status": "abstained", "latency_ms": 0}

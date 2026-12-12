@@ -1,0 +1,28 @@
+{"step": 1, "agent": "orchestrator", "event": "plan", "tool": null, "args": {"intent": "invoice", "references": ["INV-005"]}, "status": "proceed", "latency_ms": 1935.87}
+{"step": 2, "agent": "orchestrator", "event": "delegate", "tool": null, "args": {"from": "orchestrator", "to": "extractor_agent", "goal": "Locate and extract invoice evidence", "inputs": {"request": "Reconcile invoice INV-005.", "invoice_reference": "INV-005"}}, "status": "ok", "latency_ms": 0}
+{"step": 3, "agent": "extractor_agent", "event": "plan", "tool": null, "args": {"1": "invoice_get_text"}, "status": "ok", "latency_ms": 1045.87}
+{"step": 4, "agent": "extractor_agent", "event": "tool_call", "tool": "invoice_get_text", "args": {"invoice_id": "INV-005"}, "status": "ok", "latency_ms": 0}
+{"step": 5, "agent": "extractor_agent", "event": "tool_result", "tool": "invoice_get_text", "args": {"invoice_id": "INV-005"}, "status": "ok", "latency_ms": 6.35}
+{"step": 6, "agent": "extractor_agent", "event": "delegate", "tool": null, "args": {"from": "extractor_agent", "to": "matcher_agent", "goal": "Reconcile purchase and receipt records", "inputs": {"identity": {"invoice_no": "BILL-005", "vendor_id": "V-005", "fy": "2026-27"}, "po_id": "PO-005"}}, "status": "ok", "latency_ms": 0}
+{"step": 7, "agent": "matcher_agent", "event": "plan", "tool": null, "args": {"1": "vendor_search", "2": "invoice_list", "3": "po_get", "4": "po_lines", "5": "grn_by_po", "6": "grn_lines"}, "status": "ok", "latency_ms": 4249.36}
+{"step": 8, "agent": "matcher_agent", "event": "tool_call", "tool": "vendor_search", "args": {"vendor_id": "V-005"}, "status": "ok", "latency_ms": 0}
+{"step": 9, "agent": "matcher_agent", "event": "tool_result", "tool": "vendor_search", "args": {"vendor_id": "V-005"}, "status": "ok", "latency_ms": 5.5}
+{"step": 10, "agent": "matcher_agent", "event": "tool_call", "tool": "invoice_list", "args": {"invoice_no": "BILL-005", "vendor_id": "V-005", "fy": "2026-27"}, "status": "ok", "latency_ms": 0}
+{"step": 11, "agent": "matcher_agent", "event": "tool_result", "tool": "invoice_list", "args": {"invoice_no": "BILL-005", "vendor_id": "V-005", "fy": "2026-27"}, "status": "ok", "latency_ms": 3.97}
+{"step": 12, "agent": "matcher_agent", "event": "tool_call", "tool": "po_get", "args": {"po_id": "PO-005"}, "status": "ok", "latency_ms": 0}
+{"step": 13, "agent": "matcher_agent", "event": "tool_result", "tool": "po_get", "args": {"po_id": "PO-005"}, "status": "ok", "latency_ms": 4.06}
+{"step": 14, "agent": "matcher_agent", "event": "tool_call", "tool": "grn_by_po", "args": {"po_id": "PO-005"}, "status": "ok", "latency_ms": 0}
+{"step": 15, "agent": "matcher_agent", "event": "tool_result", "tool": "grn_by_po", "args": {"po_id": "PO-005"}, "status": "ok", "latency_ms": 2.85}
+{"step": 16, "agent": "matcher_agent", "event": "tool_call", "tool": "grn_lines", "args": {"grn_ids": ["GRN-005"]}, "status": "ok", "latency_ms": 0}
+{"step": 17, "agent": "matcher_agent", "event": "tool_result", "tool": "grn_lines", "args": {"grn_ids": ["GRN-005"]}, "status": "ok", "latency_ms": 3.39}
+{"step": 18, "agent": "matcher_agent", "event": "tool_call", "tool": "po_lines", "args": {"po_id": "PO-005"}, "status": "ok", "latency_ms": 0}
+{"step": 19, "agent": "matcher_agent", "event": "tool_result", "tool": "po_lines", "args": {"po_id": "PO-005"}, "status": "ok", "latency_ms": 2.9}
+{"step": 20, "agent": "matcher_agent", "event": "delegate", "tool": null, "args": {"from": "matcher_agent", "to": "compliance_agent", "goal": "Apply GST and settlement rules", "inputs": {"gstin": "27ABCDE0005F1ZA", "line_count": 1}}, "status": "ok", "latency_ms": 0}
+{"step": 21, "agent": "compliance_agent", "event": "plan", "tool": null, "args": {"1": "validate_gstin", "2": "classify_exception", "3": "check_line_tolerance"}, "status": "ok", "latency_ms": 5173.36}
+{"step": 22, "agent": "compliance_agent", "event": "tool_call", "tool": "validate_gstin", "args": {"gstin": "27ABCDE0005F1ZA"}, "status": "ok", "latency_ms": 0}
+{"step": 23, "agent": "compliance_agent", "event": "tool_result", "tool": "validate_gstin", "args": {"gstin": "27ABCDE0005F1ZA"}, "status": "ok", "latency_ms": 4.82}
+{"step": 24, "agent": "compliance_agent", "event": "tool_call", "tool": "check_line_tolerance", "args": {"lines": [{"line_no": 1, "invoice_qty": "5", "received_qty": "10", "invoice_price": "100.0", "po_price": "100", "gst_rate": "18"}]}, "status": "ok", "latency_ms": 0}
+{"step": 25, "agent": "compliance_agent", "event": "tool_result", "tool": "check_line_tolerance", "args": {"lines": [{"line_no": 1, "invoice_qty": "5", "received_qty": "10", "invoice_price": "100.0", "po_price": "100", "gst_rate": "18"}]}, "status": "ok", "latency_ms": 4.03}
+{"step": 26, "agent": "compliance_agent", "event": "tool_call", "tool": "classify_exception", "args": {"po_found": true, "grn_found": true, "state_code": "27", "duplicate": false, "blocked": false, "gstin_valid": false, "checked_lines": [{"line_no": 1, "codes": [], "gross": "590.000"}], "tax_components": ["CGST", "SGST"]}, "status": "ok", "latency_ms": 0}
+{"step": 27, "agent": "compliance_agent", "event": "tool_result", "tool": "classify_exception", "args": {"po_found": true, "grn_found": true, "state_code": "27", "duplicate": false, "blocked": false, "gstin_valid": false, "checked_lines": [{"line_no": 1, "codes": [], "gross": "590.000"}], "tax_components": ["CGST", "SGST"]}, "status": "ok", "latency_ms": 3.74}
+{"step": 28, "agent": "orchestrator", "event": "final", "tool": null, "args": {"llm_calls": 5}, "status": "answered", "latency_ms": 0}

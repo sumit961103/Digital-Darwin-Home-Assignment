@@ -1,0 +1,7 @@
+  TAX  INVOICE   ::   Synthetic Supplier 021
+Supplier :: Synthetic Supplier 021   |   Invoice No :: BILL-021
+Financial year  2026-27   |    PO :: PO-021
+ GSTIN : 27ABCDE0021F1Z9
+Tax (applies to all items) :: CGST 9% + SGST 9%
+Item  |  Qty  |  Unit price INR
+ Steel bracket   | 5 |  100.00

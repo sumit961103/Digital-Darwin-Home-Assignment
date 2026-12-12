@@ -1,0 +1,7 @@
+  TAX  INVOICE   ::   Synthetic Supplier 014
+विक्रेता / Supplier :: Synthetic Supplier 014   |   बीजक / Invoice No :: BILL-014
+Financial year  2026-27   |    क्रय आदेश / PO :: PO-999
+ GSTIN : 27ABCDE0014F1Z8
+कर / Tax (applies to all items) :: IGST 18%
+Item  |  मात्रा / Qty  |  दर / Unit price INR
+ Steel bracket   | 5 |  100.00

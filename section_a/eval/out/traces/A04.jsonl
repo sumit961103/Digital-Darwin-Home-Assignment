@@ -1,0 +1,22 @@
+{"step": 1, "agent": "orchestrator", "event": "plan", "tool": null, "args": {"intent": "invoice", "references": ["INV-004"]}, "status": "proceed", "latency_ms": 1752.13}
+{"step": 2, "agent": "orchestrator", "event": "delegate", "tool": null, "args": {"from": "orchestrator", "to": "extractor_agent", "goal": "Locate and extract invoice evidence", "inputs": {"request": "Reconcile invoice INV-004.", "invoice_reference": "INV-004"}}, "status": "ok", "latency_ms": 0}
+{"step": 3, "agent": "extractor_agent", "event": "plan", "tool": null, "args": {"1": "invoice_get_text"}, "status": "ok", "latency_ms": 1073.26}
+{"step": 4, "agent": "extractor_agent", "event": "tool_call", "tool": "invoice_get_text", "args": {"invoice_id": "INV-004"}, "status": "ok", "latency_ms": 0}
+{"step": 5, "agent": "extractor_agent", "event": "tool_result", "tool": "invoice_get_text", "args": {"invoice_id": "INV-004"}, "status": "ok", "latency_ms": 7.36}
+{"step": 6, "agent": "extractor_agent", "event": "delegate", "tool": null, "args": {"from": "extractor_agent", "to": "matcher_agent", "goal": "Reconcile purchase and receipt records", "inputs": {"identity": {"invoice_no": "BILL-004", "vendor_id": "V-004", "fy": "2026-27"}, "po_id": "PO-004"}}, "status": "ok", "latency_ms": 0}
+{"step": 7, "agent": "matcher_agent", "event": "plan", "tool": null, "args": {"1": "vendor_search", "2": "invoice_list", "3": "po_get", "4": "po_lines", "5": "grn_by_po", "6": "grn_lines"}, "status": "ok", "latency_ms": 4363.64}
+{"step": 8, "agent": "matcher_agent", "event": "tool_call", "tool": "vendor_search", "args": {"vendor_id": "V-004"}, "status": "ok", "latency_ms": 0}
+{"step": 9, "agent": "matcher_agent", "event": "tool_result", "tool": "vendor_search", "args": {"vendor_id": "V-004"}, "status": "ok", "latency_ms": 5.94}
+{"step": 10, "agent": "matcher_agent", "event": "tool_call", "tool": "invoice_list", "args": {"invoice_no": "BILL-004", "vendor_id": "V-004", "fy": "2026-27"}, "status": "ok", "latency_ms": 0}
+{"step": 11, "agent": "matcher_agent", "event": "tool_result", "tool": "invoice_list", "args": {"invoice_no": "BILL-004", "vendor_id": "V-004", "fy": "2026-27"}, "status": "ok", "latency_ms": 4.02}
+{"step": 12, "agent": "matcher_agent", "event": "tool_call", "tool": "po_get", "args": {"po_id": "PO-004"}, "status": "ok", "latency_ms": 0}
+{"step": 13, "agent": "matcher_agent", "event": "tool_result", "tool": "po_get", "args": {"po_id": "PO-004"}, "status": "ok", "latency_ms": 4.28}
+{"step": 14, "agent": "matcher_agent", "event": "tool_call", "tool": "grn_by_po", "args": {"po_id": "PO-004"}, "status": "ok", "latency_ms": 0}
+{"step": 15, "agent": "matcher_agent", "event": "tool_result", "tool": "grn_by_po", "args": {"po_id": "PO-004"}, "status": "ok", "latency_ms": 3.18}
+{"step": 16, "agent": "matcher_agent", "event": "delegate", "tool": null, "args": {"from": "matcher_agent", "to": "compliance_agent", "goal": "Apply GST and settlement rules", "inputs": {"gstin": "27ABCDE0004F1ZA", "line_count": 0}}, "status": "ok", "latency_ms": 0}
+{"step": 17, "agent": "compliance_agent", "event": "plan", "tool": null, "args": {"1": "validate_gstin", "2": "classify_exception"}, "status": "ok", "latency_ms": 5319.08}
+{"step": 18, "agent": "compliance_agent", "event": "tool_call", "tool": "validate_gstin", "args": {"gstin": "27ABCDE0004F1ZA"}, "status": "ok", "latency_ms": 0}
+{"step": 19, "agent": "compliance_agent", "event": "tool_result", "tool": "validate_gstin", "args": {"gstin": "27ABCDE0004F1ZA"}, "status": "ok", "latency_ms": 5.21}
+{"step": 20, "agent": "compliance_agent", "event": "tool_call", "tool": "classify_exception", "args": {"po_found": true, "grn_found": false, "state_code": "27", "duplicate": false, "blocked": false, "gstin_valid": true, "checked_lines": [], "tax_components": ["CGST", "SGST"]}, "status": "ok", "latency_ms": 0}
+{"step": 21, "agent": "compliance_agent", "event": "tool_result", "tool": "classify_exception", "args": {"po_found": true, "grn_found": false, "state_code": "27", "duplicate": false, "blocked": false, "gstin_valid": true, "checked_lines": [], "tax_components": ["CGST", "SGST"]}, "status": "ok", "latency_ms": 3.95}
+{"step": 22, "agent": "orchestrator", "event": "final", "tool": null, "args": {"llm_calls": 5}, "status": "answered", "latency_ms": 0}

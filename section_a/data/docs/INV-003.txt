@@ -1,0 +1,7 @@
+  TAX  INVOICE   ::   Synthetic Supplier 003
+Supplier :: Synthetic Supplier 003   |   Invoice No :: BILL-003
+Financial year  2026-27   |    PO :: PO-003
+ GSTIN : 27ABCDE0003F1ZB
+Tax (applies to all items) :: CGST 9% + SGST 9%
+Item  |  Qty  |  Unit price INR
+ Steel bracket   | 5 |  100.00

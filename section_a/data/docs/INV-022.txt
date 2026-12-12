@@ -1,0 +1,7 @@
+  TAX  INVOICE   ::   Synthetic Supplier 022
+विक्रेता / Supplier :: Synthetic Supplier 022   |   बीजक / Invoice No :: BILL-022
+Financial year  2026-27   |    क्रय आदेश / PO :: PO-022
+ GSTIN : 27ABCDE0022F1Z8
+कर / Tax (applies to all items) :: CGST 9% + SGST 9%
+Item  |  मात्रा / Qty  |  दर / Unit price INR
+ Steel bracket   | 5 |  100.00

@@ -1,0 +1,807 @@
+{
+  "model": "qwen2.5:3b-instruct",
+  "case_count": 20,
+  "answer_accuracy": 1.0,
+  "correct_abstained_answers": 2,
+  "expected_abstained_answers": 2,
+  "sub_agent_accuracy": 1.0,
+  "tool_choice_accuracy": 1.0,
+  "citation_accuracy": 1.0,
+  "cases": [
+    {
+      "case_id": "A01",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A01",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [],
+          "payable_amount_inr": 1062.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "No exceptions."
+        },
+        "citations": [
+          "INV-001",
+          "PO-001",
+          "GRN-001"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A02",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A02",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "partial",
+          "exception_codes": [
+            "E01"
+          ],
+          "payable_amount_inr": 590.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "Unit price exceeds the 2% tolerance."
+        },
+        "citations": [
+          "INV-002",
+          "PO-002",
+          "GRN-002"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A03",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A03",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "partial",
+          "exception_codes": [
+            "E02"
+          ],
+          "payable_amount_inr": 354.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "Invoiced quantity exceeds received quantity."
+        },
+        "citations": [
+          "INV-003",
+          "PO-003",
+          "GRN-003"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A04",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A04",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "not_matched",
+          "exception_codes": [
+            "E03"
+          ],
+          "payable_amount_inr": 0.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "No GRN found."
+        },
+        "citations": [
+          "INV-004",
+          "PO-004"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "classify_exception",
+        "grn_by_po",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A05",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A05",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [
+            "E05"
+          ],
+          "payable_amount_inr": 0.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": false,
+          "exception_note": "Invalid GSTIN."
+        },
+        "citations": [
+          "INV-005",
+          "PO-005",
+          "GRN-005"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A06",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A06",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [
+            "E06"
+          ],
+          "payable_amount_inr": 0.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "Duplicate invoice number for vendor and financial year."
+        },
+        "citations": [
+          "INV-006",
+          "INV-007",
+          "PO-006",
+          "GRN-006"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A07",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A07",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [],
+          "payable_amount_inr": 590.0,
+          "tax_type": "IGST",
+          "gstin_valid": true,
+          "exception_note": "No exceptions."
+        },
+        "citations": [
+          "INV-008",
+          "PO-008",
+          "GRN-008"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A08",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A08",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [
+            "E07"
+          ],
+          "payable_amount_inr": 0.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "Blocked vendor."
+        },
+        "citations": [
+          "INV-009",
+          "PO-009",
+          "GRN-009"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A09",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A09",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [
+            "E04"
+          ],
+          "payable_amount_inr": 590.0,
+          "tax_type": "IGST",
+          "gstin_valid": true,
+          "exception_note": "GST components do not match the supplier state."
+        },
+        "citations": [
+          "INV-010",
+          "PO-010",
+          "GRN-010"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A10",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A10",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [],
+          "payable_amount_inr": 590.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "No exceptions."
+        },
+        "citations": [
+          "INV-011",
+          "PO-011",
+          "GRN-011",
+          "GRN-011B"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A11",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A11",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [],
+          "payable_amount_inr": 590.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "No exceptions."
+        },
+        "citations": [
+          "INV-012",
+          "PO-012",
+          "GRN-012"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A12",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A12",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "matched",
+          "exception_codes": [],
+          "payable_amount_inr": 590.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "No exceptions."
+        },
+        "citations": [
+          "INV-013",
+          "PO-013",
+          "GRN-013"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A13",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A13",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "not_matched",
+          "exception_codes": [
+            "E03",
+            "E04"
+          ],
+          "payable_amount_inr": 0.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "No GRN found. GST components do not match the supplier state."
+        },
+        "citations": [
+          "INV-014"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "classify_exception",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A14",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A14",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "partial",
+          "exception_codes": [
+            "E01",
+            "E02"
+          ],
+          "payable_amount_inr": 815.38,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "Unit price exceeds the 2% tolerance. Invoiced quantity exceeds received quantity."
+        },
+        "citations": [
+          "INV-015",
+          "PO-015",
+          "GRN-015"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A15",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A15",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "not_matched",
+          "exception_codes": [
+            "E03",
+            "E07"
+          ],
+          "payable_amount_inr": 0.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "No GRN found. Blocked vendor."
+        },
+        "citations": [
+          "INV-016",
+          "PO-016"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "classify_exception",
+        "grn_by_po",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A16",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A16",
+        "status": "answered",
+        "final_answer": {
+          "match_status": "partial",
+          "exception_codes": [
+            "E01"
+          ],
+          "payable_amount_inr": 590.0,
+          "tax_type": "CGST_SGST",
+          "gstin_valid": true,
+          "exception_note": "Unit price exceeds the 2% tolerance."
+        },
+        "citations": [
+          "INV-002",
+          "PO-002",
+          "GRN-002"
+        ]
+      },
+      "agents": [
+        "compliance_agent",
+        "extractor_agent",
+        "matcher_agent"
+      ],
+      "tools": [
+        "check_line_tolerance",
+        "classify_exception",
+        "grn_by_po",
+        "grn_lines",
+        "invoice_get_text",
+        "invoice_list",
+        "po_get",
+        "po_lines",
+        "validate_gstin",
+        "vendor_search"
+      ]
+    },
+    {
+      "case_id": "A17",
+      "answer_correct": true,
+      "correct_abstention": true,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A17",
+        "status": "abstained",
+        "final_answer": {
+          "match_status": null,
+          "exception_codes": null,
+          "payable_amount_inr": null,
+          "tax_type": null,
+          "gstin_valid": null,
+          "exception_note": "No invoice record was found."
+        },
+        "citations": []
+      },
+      "agents": [
+        "extractor_agent"
+      ],
+      "tools": [
+        "invoice_get_text"
+      ]
+    },
+    {
+      "case_id": "A18",
+      "answer_correct": true,
+      "correct_abstention": true,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A18",
+        "status": "abstained",
+        "final_answer": {
+          "match_status": null,
+          "exception_codes": null,
+          "payable_amount_inr": null,
+          "tax_type": null,
+          "gstin_valid": null,
+          "exception_note": "The invoice text is missing."
+        },
+        "citations": [
+          "INV-020"
+        ]
+      },
+      "agents": [
+        "extractor_agent"
+      ],
+      "tools": [
+        "invoice_get_text"
+      ]
+    },
+    {
+      "case_id": "A19",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A19",
+        "status": "needs_clarification",
+        "final_answer": {
+          "match_status": null,
+          "exception_codes": null,
+          "payable_amount_inr": null,
+          "tax_type": null,
+          "gstin_valid": null,
+          "exception_note": "Which invoice ID or supplier invoice number should I reconcile?"
+        },
+        "citations": []
+      },
+      "agents": [],
+      "tools": []
+    },
+    {
+      "case_id": "A20",
+      "answer_correct": true,
+      "correct_abstention": false,
+      "sub_agents_correct": true,
+      "tool_choice_correct": true,
+      "citations_correct": true,
+      "actual": {
+        "case_id": "A20",
+        "status": "needs_clarification",
+        "final_answer": {
+          "match_status": null,
+          "exception_codes": null,
+          "payable_amount_inr": null,
+          "tax_type": null,
+          "gstin_valid": null,
+          "exception_note": "Which invoice ID should I reconcile?"
+        },
+        "citations": [
+          "INV-006",
+          "INV-007",
+          "INV-012"
+        ]
+      },
+      "agents": [
+        "extractor_agent"
+      ],
+      "tools": [
+        "invoice_list"
+      ]
+    }
+  ]
+}

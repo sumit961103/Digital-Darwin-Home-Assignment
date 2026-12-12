@@ -1,0 +1,7 @@
+  TAX  INVOICE   ::   Synthetic Supplier 006
+विक्रेता / Supplier :: Synthetic Supplier 006   |   बीजक / Invoice No :: BILL-006
+Financial year  2025-26   |    क्रय आदेश / PO :: PO-012
+ GSTIN : 27ABCDE0006F1Z8
+कर / Tax (applies to all items) :: CGST 9% + SGST 9%
+Item  |  मात्रा / Qty  |  दर / Unit price INR
+ Steel bracket   | 5 |  100.00

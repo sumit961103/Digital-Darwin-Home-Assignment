@@ -1,0 +1,2 @@
+{"step": 1, "agent": "orchestrator", "event": "error", "tool": null, "args": {"reason": "LLM_BASE_URL and LLM_MODEL are required."}, "status": "abstained", "latency_ms": 0}
+{"step": 2, "agent": "orchestrator", "event": "final", "tool": null, "args": {"llm_calls": 0}, "status": "abstained", "latency_ms": 0}

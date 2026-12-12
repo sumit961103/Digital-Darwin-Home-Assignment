@@ -1,0 +1,7 @@
+  TAX  INVOICE   ::   Synthetic Supplier 018
+विक्रेता / Supplier :: Synthetic Supplier 018   |   बीजक / Invoice No :: BILL-018
+Financial year  2026-27   |    क्रय आदेश / PO :: PO-018
+ GSTIN : 27ABCDE0018F1Z4
+कर / Tax (applies to all items) :: CGST 9% + SGST 9%
+Item  |  मात्रा / Qty  |  दर / Unit price INR
+ Steel bracket   | ?? |  100.00

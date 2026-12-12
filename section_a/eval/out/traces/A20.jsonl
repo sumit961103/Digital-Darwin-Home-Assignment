@@ -1,0 +1,6 @@
+{"step": 1, "agent": "orchestrator", "event": "plan", "tool": null, "args": {"intent": "invoice", "references": ["BILL-006"]}, "status": "proceed", "latency_ms": 2140.08}
+{"step": 2, "agent": "orchestrator", "event": "delegate", "tool": null, "args": {"from": "orchestrator", "to": "extractor_agent", "goal": "Locate and extract invoice evidence", "inputs": {"request": "Reconcile supplier invoice number BILL-006.", "invoice_reference": "BILL-006"}}, "status": "ok", "latency_ms": 0}
+{"step": 3, "agent": "extractor_agent", "event": "plan", "tool": null, "args": {"1": "invoice_list"}, "status": "ok", "latency_ms": 3361.16}
+{"step": 4, "agent": "extractor_agent", "event": "tool_call", "tool": "invoice_list", "args": {"invoice_no": "BILL-006"}, "status": "ok", "latency_ms": 0}
+{"step": 5, "agent": "extractor_agent", "event": "tool_result", "tool": "invoice_list", "args": {"invoice_no": "BILL-006"}, "status": "ok", "latency_ms": 4.78}
+{"step": 6, "agent": "orchestrator", "event": "final", "tool": null, "args": {"llm_calls": 2}, "status": "needs_clarification", "latency_ms": 0}

@@ -1,0 +1,2 @@
+{"step": 1, "agent": "orchestrator", "event": "plan", "tool": null, "args": {"intent": "invoice", "references": [null]}, "status": "needs_clarification", "latency_ms": 1408.89}
+{"step": 2, "agent": "orchestrator", "event": "final", "tool": null, "args": {"llm_calls": 1}, "status": "needs_clarification", "latency_ms": 0}
